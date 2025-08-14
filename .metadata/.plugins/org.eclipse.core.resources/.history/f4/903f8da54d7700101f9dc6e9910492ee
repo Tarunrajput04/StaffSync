@@ -1,0 +1,25 @@
+package com.tarun_project.employee.entity;
+
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+
+@Entity
+public class Employee {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long employeeId;
+	
+	private String employeeName;
+	
+	private String employeeEmail;
+	private String employeePhone;
+	private String employeeDepartment;
+	
+	
+
+	
+}

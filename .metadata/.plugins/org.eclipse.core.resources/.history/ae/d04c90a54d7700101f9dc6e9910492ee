@@ -1,0 +1,36 @@
+package com.tarun_project.employee.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tarun_project.employee.entity.Employee;
+import com.tarun_project.employee.service.EmployeeServices;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api")
+public class EmployeeController {
+
+    private final EmployeeServices employeeServices;
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Employee employee) {
+        try {
+            if (employee != null) {
+            	employeeServices.postEmployee(employee);
+                return new ResponseEntity<>(employee, HttpStatus.CREATED);
+                
+            } else {
+                return new ResponseEntity<>("Employee data is missing", HttpStatus.BAD_REQUEST);
+            }
+        } catch (Exception e) {
+            return new ResponseEntity<>("Error while creating the employee", HttpStatus.NOT_FOUND);
+        }
+    }
+}

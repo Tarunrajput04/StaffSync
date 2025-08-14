@@ -1,0 +1,26 @@
+package com.tarun_project.employee.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.tarun_project.employee.entity.Employee;
+import com.tarun_project.employee.repository.EmployeeRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class EmployeeServices {
+	
+	private final EmployeeRepository employeeRepository;
+	
+	public Employee postEmployee(Employee employee) {
+		return employeeRepository.save(employee);
+	}
+	
+	public List<Employee> getAllEmployee(){
+		return employeeRepository.findAll();
+	}
+	
+}

@@ -1,0 +1,5 @@
+package com.tarun_project.employee.repository;
+
+public interface EmployeeRepository {
+
+}
